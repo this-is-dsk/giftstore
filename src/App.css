@@ -1,38 +1,148 @@
-.App {
-  text-align: center;
+:root{ --primary:#111827; --accent:#F59E0B; --muted:#6B7280; }
+*{box-sizing:border-box}
+body{
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin:0;
+  background:#f7f7fb;
+  color:var(--primary)
+}
+.app{max-width:1200px; margin:24px auto; padding:16px}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.logo{font-weight:700;font-size:20px}
+
+.search{flex:1;margin:0 16px}
+.search input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e6ef
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.categories{
+  display:flex;
+  gap:12px;
+  margin:18px 0
+}
+
+.cat{
+  background:white;
+  padding:14px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  cursor:pointer
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  display:flex;
+  flex-direction:column
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:8px
+}
+
+.card h3{
+  margin:10px 0 6px;
+  font-size:16px
+}
+
+.card p{
+  margin:0;
+  color:var(--muted);
+  font-size:14px
+}
+
+.priceRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px
+}
+
+.btn{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer
+}
+
+.ghost{
+  background:transparent;
+  border:1px solid #e6e6ef;
+  color:var(--primary)
+}
+
+.cartDrawer{
+  position:fixed;
+  right:20px;
+  top:80px;
+  width:360px;
+  background:white;
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 20px 60px rgba(2,6,23,0.2);
+  max-height:70vh;
+  overflow:auto
+}
+
+.cartItem{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px
+}
+
+.cartItem img{
+  width:60px;
+  height:60px;
+  object-fit:cover;
+  border-radius:8px
+}
+
+.footer{
+  margin-top:36px;
+  padding:18px;
+  text-align:center;
+  color:var(--muted)
+}
+
+.badge{
+  background:var(--accent);
+  color:white;
+  padding:6px 8px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:12px
+}
+
+@media (max-width:640px){
+  .nav{
+    flex-direction:column;
+    align-items:flex-start
   }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  .search{
+    margin:8px 0 12px
   }
 }
